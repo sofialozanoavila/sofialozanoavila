@@ -77,8 +77,9 @@
   --margen: 40px;
   --resalte: #A9481F;
   --resalte-menu: #7B5230;
-  /* el subrayado de los enlaces: café con leche, tirando a rosa */
-  --subrayado: #C99A8B;
+  /* el resaltado de los enlaces: verde tierra, oliva (cerca del Pantone
+     7495 C); el texto negro se sigue leyendo bien encima */
+  --subrayado: #8F993E;
   --font_0: normal normal normal 33px/1.4em forum,serif;
   --font_1: normal normal normal 15px/1.4em 'open sans',sans-serif;
   --font_2: normal normal bold 45px/1.4em forum,serif;
@@ -250,6 +251,9 @@ body.p-index main { position: relative; z-index: 1; }
 body.p-index .site-header { position: relative; z-index: 2; }
 
 /* En talleres, un lápiz: el punto sensible cae en la punta. */
+/* También el html: la página de talleres es corta y, por debajo de donde
+   termina el contenido, el ratón queda fuera del body y volvía la hormiga. */
+html:has(body.p-talleres),
 body.p-talleres, body.p-talleres a, body.p-talleres button {
   cursor: url('../img/cursor-lapiz.png') 4 24, auto;
   cursor: -webkit-image-set(
@@ -1210,7 +1214,7 @@ html.con-hormiga, html.con-hormiga * {
 
 /* --- el resaltado al pasar el cursor ---------------------------------
    Al pasar el cursor, el texto del enlace queda dentro de un rectángulo de
-   café con leche que tira a rosa, como un marcador. Es el aviso que antes
+   verde tierra, como un marcador. Es el aviso que antes
    daba la tierra que levantaba la hormiga. El texto se pone en negro para que
    se lea bien sobre el color (el correo y los años son grises).
 
