@@ -78,8 +78,8 @@
   --resalte: #A9481F;
   --resalte-menu: #7B5230;
   /* el resaltado de los enlaces: verde tierra, oliva (cerca del Pantone
-     7495 C); el texto negro se sigue leyendo bien encima */
-  --subrayado: #8F993E;
+     7495 C), algo transparente para que sea más sutil */
+  --subrayado: rgba(143, 153, 62, .55);
   --font_0: normal normal normal 33px/1.4em forum,serif;
   --font_1: normal normal normal 15px/1.4em 'open sans',sans-serif;
   --font_2: normal normal bold 45px/1.4em forum,serif;
