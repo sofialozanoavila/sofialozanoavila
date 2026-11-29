@@ -7,72 +7,11 @@
    ============================================================ */
 
 :root {
-  --color_0: 255,255,255;
   --color_1: 0,0,0;
-  --color_2: 255,255,255;
-  --color_3: 237,28,36;
-  --color_4: 0,136,203;
-  --color_5: 255,203,5;
-  --color_6: 114,114,114;
-  --color_7: 176,176,176;
-  --color_8: 255,255,255;
-  --color_9: 114,114,114;
-  --color_10: 176,176,176;
   --color_11: 255,255,255;
-  --color_12: 0,0,0;
-  --color_13: 255,255,255;
-  --color_14: 255,235,235;
   --color_15: 40,41,54;
-  --color_16: 84,32,0;
-  --color_17: 168,64,0;
   --color_18: 0,0,0;
-  --color_19: 253,175,126;
-  --color_20: 254,201,169;
-  --color_21: 0,0,0;
-  --color_22: 51,51,51;
-  --color_23: 102,102,102;
-  --color_24: 153,153,153;
-  --color_25: 0,0,0;
-  --color_26: 31,49,65;
-  --color_27: 62,98,130;
-  --color_28: 94,147,196;
-  --color_29: 159,188,215;
-  --color_30: 194,215,235;
-  --color_31: 78,50,6;
-  --color_32: 157,100,12;
-  --color_33: 236,151,18;
-  --color_34: 242,198,130;
-  --color_35: 248,218,172;
-  --color_36: 255,255,255;
-  --color_37: 40,41,54;
-  --color_38: 0,0,0;
-  --color_39: 255,255,255;
-  --color_40: 255,235,235;
-  --color_41: 0,0,0;
-  --color_42: 0,0,0;
-  --color_43: 180,200,220;
   --color_44: 201,196,188;
-  --color_45: 40,41,54;
-  --color_46: 40,41,54;
-  --color_47: 40,41,54;
-  --color_48: 0,0,0;
-  --color_49: 0,0,0;
-  --color_50: 255,255,255;
-  --color_51: 0,0,0;
-  --color_52: 255,255,255;
-  --color_53: 0,0,0;
-  --color_54: 255,255,255;
-  --color_55: 255,255,255;
-  --color_56: 255,255,255;
-  --color_57: 0,0,0;
-  --color_58: 0,0,0;
-  --color_59: 0,0,0;
-  --color_60: 0,0,0;
-  --color_61: 0,0,0;
-  --color_62: 255,255,255;
-  --color_63: 255,255,255;
-  --color_64: 255,255,255;
-  --color_65: 255,255,255;
   /* Margen izquierdo común a todas las páginas: es donde arranca el texto. */
   --margen: 40px;
   --resalte: #A9481F;
@@ -91,11 +30,9 @@
   --font_8: normal normal normal 16px/1.4em avenir-lt-w01_35-light1475496,sans-serif;
   --font_9: normal normal normal 12px/1.4em avenir-lt-w01_35-light1475496,sans-serif;
   --font_10: normal normal normal 10px/1.4em 'open sans',sans-serif;
-  /* Avenir Light no es una fuente web libre: se usa la más parecida disponible */
   /* La letra de todo el sitio: una grotesca neutra. */
   --grotesca: Inter, 'Inter respaldo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --sans-light: 'Nunito Sans', 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
-  --col-ancho: 980px;
 }
 
 /* Mientras llega Inter, el navegador compone con la letra del sistema. Como
@@ -135,7 +72,7 @@
 /* El cursor es una hormiga. El punto sensible —los dos números— cae sobre
    su cabeza, que es la punta con la que se señala. La versión de 64 px es
    para las pantallas de mucha densidad. */
-html, body {
+html:not(.con-hormiga), html:not(.con-hormiga) body {
   cursor: url('../img/cursor-hormiga.png') 12 8, auto;
   cursor: -webkit-image-set(
             url('../img/cursor-hormiga.png') 1x,
@@ -156,19 +93,26 @@ html:not(.con-hormiga) button { cursor: inherit; }
   position: fixed;
   top: 0;
   left: 0;
-  /* el lienzo se dibuja al doble en pantallas densas: aquí va su tamaño real */
   width: 32px;
   height: 32px;
-  /* siempre lo más alto de la página: por encima también de la foto
-     ampliada de la tienda, que antes la tapaba */
   z-index: 2147483647;
   pointer-events: none;
+  background: url('../img/sprite-hormiga-cursor.png') 0 0 / 256px 32px no-repeat;
+  will-change: transform;
+  contain: strict;
+  transform: translate3d(-100px, -100px, 0);
   transition: opacity .15s ease;
 }
-/* Las patas ya no se animan aquí: la hormiga se estampa dibujada, postura a
-   postura, desde el lienzo (ver cunos.js). Quien pide en su sistema que haya
-   menos movimiento no se queda sin ella: camina más despacio, y de eso se
-   encarga el guion. */
+.hormiga-cursor.anda {
+  animation: hormiga-paso .28s steps(8) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hormiga-cursor.anda { animation-duration: .6s; }
+}
+@keyframes hormiga-paso {
+  from { background-position-x: 0; }
+  to   { background-position-x: -256px; }
+}
 
 /* La fotografía ampliada, encima de todo lo demás. */
 .ampliada {
@@ -206,6 +150,49 @@ body.con-ampliada { overflow: hidden; }
 
 
 
+/* El nombre del inicio, dibujado por hormigas. El texto sigue ahí para
+   accesibilidad y SEO; sin JS vuelve a verse vía <noscript>. */
+body.p-index .nombre > p { visibility: hidden; }
+.nombre-hormigas {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Tierra removida: sprite PNG pre-generado (3 variantes × 14 cuadros) con
+   animación CSS pura steps(14), cero <canvas> y cero rAF. */
+.humo {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  overflow: hidden;
+}
+.humo .granos {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 64px;
+  height: 64px;
+  opacity: 0;
+  background: url('../img/sprite-tierra.png') 0 0 / 896px 192px no-repeat;
+  will-change: transform;
+}
+.humo .granos.activo {
+  opacity: 1;
+  animation: tierra-salto .644s steps(14) 1 forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .humo .granos.activo { animation-duration: 1.008s; }
+}
+@keyframes tierra-salto {
+  from { background-position-x: 0; }
+  to   { background-position-x: -896px; }
+}
+
 /* El trazo del lápiz en talleres, por debajo del contenido. */
 .trazo-lapiz {
   position: fixed;
@@ -215,9 +202,8 @@ body.con-ampliada { overflow: hidden; }
 }
 
 
-/* El hormiguero del inicio: va por detrás del texto y no estorba al ratón.
-   Cada hormiga es un lienzo diminuto que se mueve con transform, para que el
-   compositor lo lleve sin repintar (ver hormiguero.js). */
+/* El hormiguero del inicio: 9 <div> con un único sprite PNG y patas en CSS
+   steps(8), sin <canvas> ni subidas de textura a la GPU por cuadro. */
 .hormiguero {
   position: fixed;
   inset: 0;
@@ -232,16 +218,16 @@ body.con-ampliada { overflow: hidden; }
   width: 20px;
   height: 20px;
   margin: -10px 0 0 -10px;
+  background: url('../img/sprite-hormiga-recta.png') 0 0 / 160px 20px no-repeat;
   will-change: transform;
+  animation: hormiguero-paso .36s steps(8) infinite;
 }
-.hormiguero .hormiga {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 20px;
-  height: 20px;
-  margin: -10px 0 0 -10px;
-  will-change: transform;
+.hormiguero .hormiga.quieta {
+  animation-play-state: paused;
+}
+@keyframes hormiguero-paso {
+  from { background-position-x: 0; }
+  to   { background-position-x: -160px; }
 }
 /* el contenido del inicio va por delante de ellas */
 body.p-index main { position: relative; z-index: 1; }
@@ -253,8 +239,10 @@ body.p-index .site-header { position: relative; z-index: 2; }
 /* En talleres, un lápiz: el punto sensible cae en la punta. */
 /* También el html: la página de talleres es corta y, por debajo de donde
    termina el contenido, el ratón queda fuera del body y volvía la hormiga. */
+/* Con «html body» delante: la hormiga fija va en «html:not(.con-hormiga)
+   body», que pesa más que «body.p-talleres» y ganaba en toda la página. */
 html:has(body.p-talleres),
-body.p-talleres, body.p-talleres a, body.p-talleres button {
+html body.p-talleres, html body.p-talleres a, html body.p-talleres button {
   cursor: url('../img/cursor-lapiz.png') 4 24, auto;
   cursor: -webkit-image-set(
             url('../img/cursor-lapiz.png') 1x,
@@ -302,72 +290,8 @@ a { color: inherit; }
    —como la Times del lugar y la curaduría— siguen pudiendo cambiarla. */
 body, body * { font-family: var(--grotesca) !important; }
 
-.color_0 { color: rgb(var(--color_0)); }
 .color_1 { color: rgb(var(--color_1)); }
-.color_2 { color: rgb(var(--color_2)); }
-.color_3 { color: rgb(var(--color_3)); }
-.color_4 { color: rgb(var(--color_4)); }
-.color_5 { color: rgb(var(--color_5)); }
-.color_6 { color: rgb(var(--color_6)); }
-.color_7 { color: rgb(var(--color_7)); }
-.color_8 { color: rgb(var(--color_8)); }
-.color_9 { color: rgb(var(--color_9)); }
-.color_10 { color: rgb(var(--color_10)); }
-.color_11 { color: rgb(var(--color_11)); }
-.color_12 { color: rgb(var(--color_12)); }
-.color_13 { color: rgb(var(--color_13)); }
-.color_14 { color: rgb(var(--color_14)); }
 .color_15 { color: rgb(var(--color_15)); }
-.color_16 { color: rgb(var(--color_16)); }
-.color_17 { color: rgb(var(--color_17)); }
-.color_18 { color: rgb(var(--color_18)); }
-.color_19 { color: rgb(var(--color_19)); }
-.color_20 { color: rgb(var(--color_20)); }
-.color_21 { color: rgb(var(--color_21)); }
-.color_22 { color: rgb(var(--color_22)); }
-.color_23 { color: rgb(var(--color_23)); }
-.color_24 { color: rgb(var(--color_24)); }
-.color_25 { color: rgb(var(--color_25)); }
-.color_26 { color: rgb(var(--color_26)); }
-.color_27 { color: rgb(var(--color_27)); }
-.color_28 { color: rgb(var(--color_28)); }
-.color_29 { color: rgb(var(--color_29)); }
-.color_30 { color: rgb(var(--color_30)); }
-.color_31 { color: rgb(var(--color_31)); }
-.color_32 { color: rgb(var(--color_32)); }
-.color_33 { color: rgb(var(--color_33)); }
-.color_34 { color: rgb(var(--color_34)); }
-.color_35 { color: rgb(var(--color_35)); }
-.color_36 { color: rgb(var(--color_36)); }
-.color_37 { color: rgb(var(--color_37)); }
-.color_38 { color: rgb(var(--color_38)); }
-.color_39 { color: rgb(var(--color_39)); }
-.color_40 { color: rgb(var(--color_40)); }
-.color_41 { color: rgb(var(--color_41)); }
-.color_42 { color: rgb(var(--color_42)); }
-.color_43 { color: rgb(var(--color_43)); }
-.color_44 { color: rgb(var(--color_44)); }
-.color_45 { color: rgb(var(--color_45)); }
-.color_46 { color: rgb(var(--color_46)); }
-.color_47 { color: rgb(var(--color_47)); }
-.color_48 { color: rgb(var(--color_48)); }
-.color_49 { color: rgb(var(--color_49)); }
-.color_50 { color: rgb(var(--color_50)); }
-.color_51 { color: rgb(var(--color_51)); }
-.color_52 { color: rgb(var(--color_52)); }
-.color_53 { color: rgb(var(--color_53)); }
-.color_54 { color: rgb(var(--color_54)); }
-.color_55 { color: rgb(var(--color_55)); }
-.color_56 { color: rgb(var(--color_56)); }
-.color_57 { color: rgb(var(--color_57)); }
-.color_58 { color: rgb(var(--color_58)); }
-.color_59 { color: rgb(var(--color_59)); }
-.color_60 { color: rgb(var(--color_60)); }
-.color_61 { color: rgb(var(--color_61)); }
-.color_62 { color: rgb(var(--color_62)); }
-.color_63 { color: rgb(var(--color_63)); }
-.color_64 { color: rgb(var(--color_64)); }
-.color_65 { color: rgb(var(--color_65)); }
 
 /* El nombre cabe justo en su caja; con esta letra, un punto más ancha, se
    partía en dos renglones. */
@@ -1207,7 +1131,13 @@ body.p-cv #comp-lrjhvqx41 h1 { line-height: 1.65em !important; }
    Delante del «none» va un píxel transparente: Safari no siempre respeta
    «cursor: none», y así, si lo ignora, lo que dibuja es un cursor invisible.
    Sin guiones no se añade la clase y se queda la imagen fija de arriba. */
-html.con-hormiga, html.con-hormiga * {
+html.con-hormiga,
+html.con-hormiga body,
+html.con-hormiga a,
+html.con-hormiga button,
+html.con-hormiga [data-ampliar],
+html.con-hormiga input,
+html.con-hormiga label {
   cursor: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=') 0 0, none !important;
 }
 
@@ -1249,7 +1179,7 @@ html.con-hormiga, html.con-hormiga * {
 /* bejuco: los colores del colectivo null (fondo gris, letra verde oscura),
    menú incluido. Solo en esta entrada. El texto trae colores en línea del
    Wix, por eso el !important. */
-html:has(body.p-bejuco), body.p-bejuco { background: #A6A6A6 !important; }
+html.p-bejuco, body.p-bejuco { background: #A6A6A6 !important; }
 body.p-bejuco, body.p-bejuco * { color: #072500 !important; }
 /* reglas más específicas que fuerzan el negro: el título de cada entrada
    y el texto de un enlace al pasar el ratón */

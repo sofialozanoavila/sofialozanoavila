@@ -218,7 +218,23 @@ def img_file(c):
     crop = re.search(r'/v1/fill/w_(\d+),h_(\d+)', c['hi'])
     name = (f"{mid.group(1)}_{crop.group(1)}x{crop.group(2)}.{mid.group(2)}"
             if crop else f"{mid.group(1)}.{mid.group(2)}")
-    return 'assets/img/' + name
+    ruta = 'assets/img/' + name
+    if ruta.endswith('.png') and not os.path.isfile(os.path.join(ROOT, ruta)):
+        alt_jpg = ruta[:-4] + '.jpg'
+        if os.path.isfile(os.path.join(ROOT, alt_jpg)):
+            return alt_jpg
+    return ruta
+
+
+def miniatura(archivo):
+    """Devuelve la ruta de la miniatura (si existe) y sus medidas reales."""
+    thumb = os.path.join('assets', 'img', 'thumb', archivo)
+    if os.path.isfile(os.path.join(ROOT, thumb)):
+        ruta = thumb.replace(os.sep, '/')
+    else:
+        ruta = 'assets/img/' + archivo
+    w, h = medidas(os.path.join(ROOT, ruta))
+    return ruta, w, h
 
 
 def px(v, default=None):
@@ -1256,9 +1272,14 @@ def render_lista(slug, origen, page, idioma):
     # del proyecto arrancan a la misma altura.
     marcas = ''
     if sellos:
-        marcas = '<div class="sellos">%s</div>' % ''.join(
-            '<img src="%s" alt="%s" loading="lazy">' % (img_file(c), c.get('alt', ''))
-            for c in sellos)
+        partes_sellos = []
+        for c in sellos:
+            sf = img_file(c)
+            sw, sh = medidas(os.path.join(ROOT, sf))
+            partes_sellos.append(
+                '<img src="%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async">'
+                % (sf, c.get('alt', ''), sw, sh))
+        marcas = '<div class="sellos">%s</div>' % ''.join(partes_sellos)
 
     # Si los logos van en el bloque de cierre, no se repiten arriba.
     al_cierre = bool(CIERRE.get(origen, {}).get('sellos'))
@@ -1274,8 +1295,9 @@ def render_lista(slug, origen, page, idioma):
     for indice, o in enumerate(obras):
         c = o['foto']
         alt = c.get('alt', '').replace('"', '&quot;')
-        img = ('<img src="%s" alt="%s" width="%s" height="%s" loading="lazy">'
-               % (img_file(c), alt, c.get('w') or '', c.get('h') or ''))
+        carga = 'decoding="async" fetchpriority="high"' if indice == 0 else 'loading="lazy" decoding="async"'
+        img = ('<img src="%s" alt="%s" width="%s" height="%s" %s>'
+               % (img_file(c), alt, c.get('w') or '', c.get('h') or '', carga))
         if c.get('href'):
             destino = local_href(c['href'])
             fuera = ' target="_blank" rel="noopener"' if destino.startswith('http') else ''
@@ -1506,15 +1528,16 @@ def render_proyectos_reticula(idioma='es'):
     """Los proyectos como retícula de imágenes: foto, nombre y año."""
     en = idioma == 'en'
     fichas = []
-    for slug, nombre, ano, archivo in PORTADAS:
+    for idx, (slug, nombre, ano, archivo) in enumerate(PORTADAS):
         if en:
             nombre = NOMBRES_EN.get(nombre, nombre)
+        src_m, mw, mh = miniatura(archivo)
+        carga = 'decoding="async" fetchpriority="high"' if idx < 3 else 'loading="lazy" decoding="async"'
         fichas.append(
             '<li><a href="%s.html">'
-            '<div class="marco"><img src="assets/img/%s" alt="%s" '
-            'loading="lazy"></div>'
+            '<div class="marco"><img src="%s" alt="%s" width="%d" height="%d" %s></div>'
             '<div class="pie"><h3>%s</h3><p class="ano">%s</p></div></a></li>'
-            % (slug, archivo, nombre, nombre, ano or ''))
+            % (slug, src_m, nombre, mw, mh, carga, nombre, ano or ''))
     return ('<section class="sec sec-catalogo sec-rejilla">\n'
             '<div class="lienzo">\n'
             '<div class="cabecera">'
@@ -1530,17 +1553,18 @@ def render_talleres(idioma='es'):
     """Los talleres, en la misma retícula que los proyectos."""
     en = idioma == 'en'
     fichas = []
-    for ano, nombre, destino, archivo in TALLERES:
+    for idx, (ano, nombre, destino, archivo) in enumerate(TALLERES):
         if en:
             nombre = NOMBRES_EN.get(nombre, nombre)
+        src_m, mw, mh = miniatura(archivo)
+        carga = 'decoding="async" fetchpriority="high"' if idx < 3 else 'loading="lazy" decoding="async"'
         # Los tres talleres son a la vez proyectos: el «#desde-talleres» le
         # dice a la página de destino que la flecha tiene que volver aquí.
         fichas.append(
             '<li><a href="%s.html#desde-talleres">'
-            '<div class="marco"><img src="assets/img/%s" alt="%s" '
-            'loading="lazy"></div>'
+            '<div class="marco"><img src="%s" alt="%s" width="%d" height="%d" %s></div>'
             '<div class="pie"><h3>%s</h3><p class="ano">%d</p></div></a></li>'
-            % (destino, archivo, nombre, nombre, ano))
+            % (destino, src_m, nombre, mw, mh, carga, nombre, ano))
     return ('<section class="sec sec-catalogo sec-rejilla">\n'
             '<div class="lienzo">\n'
             '<div class="cabecera">'
@@ -1566,12 +1590,13 @@ def render_colectivo(idioma='es'):
     """colectivo null: sus entradas, en la retícula de los proyectos."""
     fichas = []
     for destino, nombre, anos, archivo, _ in COLECTIVO:
+        src_m, mw, mh = miniatura(archivo)
         fichas.append(
             '<li><a href="%s.html">'
-            '<div class="marco"><img src="assets/img/%s" alt="%s" '
-            'loading="lazy"></div>'
+            '<div class="marco"><img src="%s" alt="%s" width="%d" height="%d" '
+            'decoding="async" fetchpriority="high"></div>'
             '<div class="pie"><h3>%s</h3><p class="ano">%s</p></div></a></li>'
-            % (destino, archivo, nombre, nombre, anos))
+            % (destino, src_m, nombre, mw, mh, nombre, anos))
     return ('<section class="sec sec-catalogo sec-rejilla">\n'
             '<div class="lienzo">\n'
             '<div class="cabecera">'
@@ -1750,7 +1775,7 @@ def render_render(destino, idioma='es'):
         pie = pie_en if en else pie_es
         obras.append(
             '<div class="obra"><div class="foto"><img src="assets/img/%s" '
-            'alt="%s" width="%d" height="%d" loading="lazy"></div>'
+            'alt="%s" width="%d" height="%d" loading="lazy" decoding="async"></div>'
             '<div class="ficha"><div class="rt">%s</div></div></div>'
             % (archivo, ' '.join(pie), ancho // 2, alto // 2,
                ''.join(TXT_PIE % r for r in pie)))
@@ -1776,11 +1801,18 @@ def render_render(destino, idioma='es'):
             '(function () {\n'
             '  var a = document.querySelector(".pantalla-completa");\n'
             '  var f = document.querySelector(".render iframe");\n'
-            '  if (!a || !f || !f.requestFullscreen) return;\n'
-            '  a.addEventListener("click", function (e) {\n'
-            '    e.preventDefault();\n'
-            '    f.requestFullscreen().catch(function () { location.href = a.href; });\n'
-            '  });\n'
+            '  if (a && f && f.requestFullscreen) {\n'
+            '    a.addEventListener("click", function (e) {\n'
+            '      e.preventDefault();\n'
+            '      f.requestFullscreen().catch(function () { location.href = a.href; });\n'
+            '    });\n'
+            '  }\n'
+            '  if (f && "IntersectionObserver" in window) {\n'
+            '    new IntersectionObserver(function (entries) {\n'
+            '      if (!f.contentWindow) return;\n'
+            '      f.contentWindow.postMessage(entries[0].isIntersecting ? "bejuco:resume" : "bejuco:pause", "*");\n'
+            '    }, { threshold: 0.05 }).observe(f);\n'
+            '  }\n'
             '})();\n'
             '</script>'
             % (encabezado, src, nombre, src, completa, cuerpo, obras))
@@ -1798,12 +1830,14 @@ def render_tienda(idioma='es'):
     fichas = []
     for slug, nom_es, nom_en, claves in GRUPOS:
         nombre = nom_en if en else nom_es
+        archivo = 'pieza-%s.jpg' % PORTADA_GRUPO.get(slug, claves[0])
+        src_m, mw, mh = miniatura(archivo)
         fichas.append(
             '<li><a href="%s.html">'
-            '<div class="marco"><img src="assets/img/pieza-%s.jpg" alt="%s" '
-            'loading="lazy"></div>'
+            '<div class="marco"><img src="%s" alt="%s" width="%d" height="%d" '
+            'decoding="async" fetchpriority="high"></div>'
             '<div class="pie"><h3>%s</h3></div></a></li>'
-            % (slug, PORTADA_GRUPO.get(slug, claves[0]), nombre, nombre))
+            % (slug, src_m, nombre, mw, mh, nombre))
     return ('<section class="sec sec-catalogo sec-rejilla">\n'
             '<div class="lienzo">\n'
             '<div class="cabecera">'
@@ -1827,11 +1861,11 @@ def render_catalogo(grupo, idioma='es'):
     slug, nom_es, nom_en, claves = [g for g in GRUPOS if g[0] == grupo][0]
     titulo = nom_en if en else nom_es
     fichas = []
-    for clave in claves:
+    for idx, clave in enumerate(claves):
         obra = porclave.get(clave)
         if not obra:
             raise SystemExit('la tienda nombra una obra que no existe: %s' % clave)
-        fichas.append(ficha_pieza(obra, en, consultar, asunto))
+        fichas.append(ficha_pieza(obra, en, consultar, asunto, idx))
 
     return ('<section class="sec sec-catalogo">\n'
             '<div class="lienzo">\n'
@@ -1844,14 +1878,16 @@ def render_catalogo(grupo, idioma='es'):
             '</section>' % (titulo, '\n'.join(fichas)))
 
 
-def ficha_pieza(obra, en, consultar, asunto):
-    for clave, nombre, tecnica, medidas, ano, precio, nota in [obra]:
+def ficha_pieza(obra, en, consultar, asunto, idx=99):
+    for clave, nombre, tecnica, medidas_txt, ano, precio, nota in [obra]:
         archivo = 'pieza-%s.jpg' % clave
+        pw, ph = medidas(os.path.join(ROOT, 'assets', 'img', archivo))
+        carga = 'decoding="async" fetchpriority="high"' if idx < 3 else 'loading="lazy" decoding="async"'
         if en:
             tecnica = CATALOGO_EN.get(tecnica, tecnica)
             nota = CATALOGO_EN.get(nota, nota)
             nombre = CATALOGO_EN.get(nombre, nombre)
-        datos = ' · '.join(x for x in (tecnica, medidas, str(ano)) if x)
+        datos = ' · '.join(x for x in (tecnica, medidas_txt, str(ano)) if x)
         from urllib.parse import quote
         mensaje = '%s \u201c%s\u201d.' % (asunto, nombre)
         chat = 'https://wa.me/%s?text=%s' % (WHATSAPP, quote(mensaje))
@@ -1864,15 +1900,15 @@ def ficha_pieza(obra, en, consultar, asunto):
                       ' rel="noopener">%s</a>' % (chat, consultar))
         return (
             '<li%s>'
-            '<div class="marco"><img src="assets/img/%s" alt="%s" width="1000"'
-            ' height="750" loading="lazy" data-ampliar></div>'
+            '<div class="marco"><img src="assets/img/%s" alt="%s" width="%d"'
+            ' height="%d" %s data-ampliar></div>'
             '<h3>%s</h3>'
             '<p class="datos">%s</p>'
             '%s'
             '%s'
             '</li>'
             % (' class="agotada"' if precio is None else '',
-               archivo, nombre, nombre, datos,
+               archivo, nombre, pw, ph, carga, nombre, datos,
                ('<p class="nota">%s</p>' % nota) if nota else '',
                cierre))
 
@@ -2357,95 +2393,32 @@ def render_page(slug, page, idioma='es', origen=None):
     return '\n'.join(body), desktop, int(widest)
 
 
-# La hormiga del cursor, dibujada con vectores para poder animarle las
-# patas. Va escondida en la página y el guion la clona.
-HORMIGA_SVG = """<div id="dibujo-hormiga" hidden>
-<svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
- <g transform="rotate(-28 32 32)">
-  <g class="h-patas-a" fill="none" stroke="#000" stroke-width="2"
-     stroke-linecap="round" stroke-linejoin="round">
-   <path d="M28 21 L18 15 L12.5 19"/>
-   <path d="M28 31 L17 37 L13 45"/>
-   <path d="M36 26 L48.5 26 L54.5 32"/>
-  </g>
-  <g class="h-patas-b" fill="none" stroke="#000" stroke-width="2"
-     stroke-linecap="round" stroke-linejoin="round">
-   <path d="M28 26 L15.5 26 L9.5 32"/>
-   <path d="M36 21 L46 15 L51.5 19"/>
-   <path d="M36 31 L47 37 L51 45"/>
-  </g>
-  <g class="h-antenas" fill="none" stroke="#000" stroke-width="2"
-     stroke-linecap="round" stroke-linejoin="round">
-   <path d="M29.5 10 L24 4 L19.5 5.5"/>
-   <path d="M34.5 10 L40 4 L44.5 5.5"/>
-  </g>
-  <path d="M32 32.5 L32 37.5" fill="none" stroke="#000" stroke-width="2.4"
-        stroke-linecap="round"/>
-  <g fill="#000">
-   <ellipse cx="32" cy="14" rx="5" ry="4.4"/>
-   <ellipse cx="32" cy="26" rx="4.2" ry="6"/>
-   <ellipse cx="32" cy="46" rx="6.6" ry="8.2"/>
-  </g>
- </g>
-</svg>
-</div>"""
-
-HORMIGA_RECTA = """<div id="dibujo-hormiga-recta" hidden>
-<svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
- <g>
-  <g class="h-patas-a" fill="none" stroke="#000" stroke-width="2"
-     stroke-linecap="round" stroke-linejoin="round">
-   <path d="M28 21 L18 15 L12.5 19"/>
-   <path d="M28 31 L17 37 L13 45"/>
-   <path d="M36 26 L48.5 26 L54.5 32"/>
-  </g>
-  <g class="h-patas-b" fill="none" stroke="#000" stroke-width="2"
-     stroke-linecap="round" stroke-linejoin="round">
-   <path d="M28 26 L15.5 26 L9.5 32"/>
-   <path d="M36 21 L46 15 L51.5 19"/>
-   <path d="M36 31 L47 37 L51 45"/>
-  </g>
-  <g class="h-antenas" fill="none" stroke="#000" stroke-width="2"
-     stroke-linecap="round" stroke-linejoin="round">
-   <path d="M29.5 10 L24 4 L19.5 5.5"/>
-   <path d="M34.5 10 L40 4 L44.5 5.5"/>
-  </g>
-  <path d="M32 32.5 L32 37.5" fill="none" stroke="#000" stroke-width="2.4"
-        stroke-linecap="round"/>
-  <g fill="#000">
-   <ellipse cx="32" cy="14" rx="5" ry="4.4"/>
-   <ellipse cx="32" cy="26" rx="4.2" ry="6"/>
-   <ellipse cx="32" cy="46" rx="6.6" ry="8.2"/>
-  </g>
- </g>
-</svg>
-</div>"""
-
-
 # Entradas que se quedan siempre en la barra; el resto va dentro del «+».
 PRINCIPALES = {'proyectos', 'talleres', 'colectivo-null', 'paisaje-interior', 'cv', 'contacto'}
 
 
 def header_html(active, idioma):
-    items = []
+    principales = []
+    submenu = []
     for label, target in MENU:
         href = (SLUG.get(target, ascii_slug(target)) if target else 'index') + '.html'
         cur = ' aria-current="page"' if href == active + '.html' else ''
         if idioma == 'en':
             label = MENU_EN.get(label, label)
-        # la clase sale de la dirección final, no del nombre heredado de Wix
-        clase = (' class="principal m-%s"' % SLUG.get(target, ascii_slug(target))
-                 ) if target in PRINCIPALES else ''
-        items.append('<li%s><a href="%s"%s>%s</a></li>' % (clase, href, cur, label))
+        if target in PRINCIPALES:
+            clase = ' class="principal m-%s"' % SLUG.get(target, ascii_slug(target))
+            principales.append('<li%s><a href="%s"%s>%s</a></li>' % (clase, href, cur, label))
+        else:
+            submenu.append('<li><a href="%s"%s>%s</a></li>' % (href, cur, label))
     if PUBLICAR_EN:
-        items.append(selector_idioma(idioma, active + '.html'))
+        principales.append(selector_idioma(idioma, active + '.html'))
     return ('<header class="site-header">\n'
             '<button class="abrir-menu" type="button" aria-expanded="false" '
             'aria-controls="menu-sitio">menú</button>\n'
             '<nav id="menu-sitio" aria-label="Sitio">\n<ul class="menu">\n%s\n'
             '<li class="more"><button type="button" aria-expanded="false" '
-            'aria-label="Más páginas">+</button><ul class="submenu"></ul></li>\n'
-            '</ul>\n</nav>\n</header>' % '\n'.join(items))
+            'aria-label="Más páginas">+</button><ul class="submenu">\n%s\n</ul></li>\n'
+            '</ul>\n</nav>\n</header>' % ('\n'.join(principales), '\n'.join(submenu)))
 
 
 def selector_idioma(idioma, destino):
@@ -2455,8 +2428,25 @@ def selector_idioma(idioma, destino):
             % (ruta_idioma(idioma, destino), 'en' if idioma == 'es' else 'es', otro))
 
 
+def scripts_pagina(out, pre):
+    """Carga solo los guiones que realmente usa cada página."""
+    lista = ['menu.js']
+    if out == 'talleres':
+        lista.append('trazo.js')
+    else:
+        lista.extend(['hormiga.js', 'humo.js'])
+    if out == 'index':
+        lista.extend(['hormiguero.js', 'nombre.js'])
+    if out in ('ceramica', 'dibujo', 'tejido'):
+        lista.append('ampliar.js')
+    return '\n'.join(
+        '<script src="%sassets/js/%s?v=%s" defer></script>'
+        % (pre, s, version('assets/js/' + s))
+        for s in lista)
+
+
 TEMPLATE = """<!doctype html>
-<html lang="{lang}">
+<html lang="{lang}"{htmlclass}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -2465,24 +2455,14 @@ TEMPLATE = """<!doctype html>
 <meta name="description" content="{desc}">
 <link rel="preload" href="{pre}assets/fonts/inter-latin.woff2" as="font"
       type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{pre}assets/css/site.css?v={vcss}">
-<style>
-{css}
-</style>
+<link rel="stylesheet" href="{pre}assets/css/site.css?v={vcss}">{style_block}{noscript_block}
 </head>
 <body class="{bodyclass}">
 {header}
 <main id="contenido">
 {body}
 </main>
-{hormiga}
-<script src="{pre}assets/js/escala.js?v={vesc}" defer></script>
-<script src="{pre}assets/js/menu.js?v={vmenu}" defer></script>
-<script src="{pre}assets/js/cunos.js?v={vcun}" defer></script>
-<script src="{pre}assets/js/hormiga.js?v={vhor}" defer></script>
-<script src="{pre}assets/js/ampliar.js?v={vamp}" defer></script>
-<script src="{pre}assets/js/hormiguero.js?v={vhgo}" defer></script>
-<script src="{pre}assets/js/trazo.js?v={vtrz}" defer></script>
+{scripts}
 </body>
 </html>
 """
@@ -2534,23 +2514,22 @@ for slug, page in pages.items():
             if len(plano) > 60:
                 desc = plano[:155].replace('"', "'")
         pre = '' if idioma == 'es' else '../'
+        style_block = ('\n<style>\n%s\n</style>' % css) if css.strip() else ''
+        noscript_block = (
+            '\n<noscript><style>body.p-index .nombre > p{visibility:visible!important}</style></noscript>'
+            if out == 'index' else '')
         html = TEMPLATE.format(
             lang=idioma,
+            htmlclass=' class="p-bejuco"' if out == 'bejuco' else '',
             pre=pre,
             vcss=version('assets/css/site.css'),
-            vesc=version('assets/js/escala.js'),
-            vmenu=version('assets/js/menu.js'),
-            vcun=version('assets/js/cunos.js'),
-            vhor=version('assets/js/hormiga.js'),
-            vamp=version('assets/js/ampliar.js'),
-            vhgo=version('assets/js/hormiguero.js'),
-            vtrz=version('assets/js/trazo.js'),
-            hormiga=HORMIGA_SVG + HORMIGA_RECTA,
+            style_block=style_block,
+            noscript_block=noscript_block,
+            scripts=scripts_pagina(out, pre),
             title=(TITULO_EN.get(out) if idioma == 'en' else None)
                   or TITULOS.get(out, page['title']),
             desc=(DESC_EN if idioma == 'en'
                   else (desc or 'sofía lozano ávila — artista, Bogotá, Colombia.')),
-            css=css,
             header=header_html(out, idioma),
             bodyclass=(('landing' if page['landing'] else 'inner') + ' p-' + out
                        + (' con-obras' if slug in LISTA or slug in NUEVAS else '')),
