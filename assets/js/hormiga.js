@@ -24,10 +24,26 @@
   var anda = false;
   var ultTarget = null;
 
+  // El puntero del sistema se apaga solo cuando el sprite ya está cargado:
+  // si no, entre una cosa y otra no quedaba cursor ninguno a la vista.
+  var lista = false;
+  var fondo = getComputedStyle(nodo).backgroundImage.match(/url\("?([^")]+)"?\)/);
+  if (fondo) {
+    var sprite = new Image();
+    // si no carga, se queda la hormiga fija del sistema
+    sprite.onload = function () {
+      lista = true;
+      if (x >= 0 && y >= 0) mover(x, y);
+    };
+    sprite.src = fondo[1];
+  } else {
+    lista = true;
+  }
+
   function mover(nx, ny) {
     x = nx; y = ny;
     nodo.style.transform = 'translate3d(' + (x - 12) + 'px,' + (y - 8) + 'px,0)';
-    if (!encendida && x >= 0 && y >= 0) {
+    if (!encendida && lista && x >= 0 && y >= 0) {
       encendida = true;
       document.documentElement.classList.add('con-hormiga');
     }

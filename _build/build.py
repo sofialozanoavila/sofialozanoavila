@@ -2428,6 +2428,20 @@ def selector_idioma(idioma, destino):
             % (ruta_idioma(idioma, destino), 'en' if idioma == 'es' else 'es', otro))
 
 
+def cursor_temprano(out, pre):
+    """El cursor de la página, en la cabecera misma, antes de la hoja de
+    estilos.
+
+    Al cambiar de página, mientras llegaba site.css el navegador ponía su
+    flecha, y a veces se alcanzaba a ver. Con esta regla la hormiga fija —o
+    el lápiz, en talleres— está desde el primer instante."""
+    if out == 'talleres':
+        return ('<style>html{cursor:url(\'%sassets/img/cursor-lapiz.png\') 4 24,auto}</style>'
+                % pre)
+    return ('<style>html{cursor:url(\'%sassets/img/cursor-hormiga.png\') 12 8,auto}</style>'
+            % pre)
+
+
 def scripts_pagina(out, pre):
     """Carga solo los guiones que realmente usa cada página."""
     lista = ['menu.js']
@@ -2455,6 +2469,7 @@ TEMPLATE = """<!doctype html>
 <meta name="description" content="{desc}">
 <link rel="preload" href="{pre}assets/fonts/inter-latin.woff2" as="font"
       type="font/woff2" crossorigin>
+{cursor_temprano}
 <link rel="stylesheet" href="{pre}assets/css/site.css?v={vcss}">{style_block}{noscript_block}
 </head>
 <body class="{bodyclass}">
@@ -2525,6 +2540,7 @@ for slug, page in pages.items():
             vcss=version('assets/css/site.css'),
             style_block=style_block,
             noscript_block=noscript_block,
+            cursor_temprano=cursor_temprano(out, pre),
             scripts=scripts_pagina(out, pre),
             title=(TITULO_EN.get(out) if idioma == 'en' else None)
                   or TITULOS.get(out, page['title']),
