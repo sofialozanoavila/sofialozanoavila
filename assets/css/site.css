@@ -1201,13 +1201,14 @@ body.p-bejuco .render { outline-color: rgba(7, 37, 0, .35); }
     display: block;
     margin-top: 120px;
     padding: 0 var(--margen) 48px;
+    /* el mismo cuerpo que los títulos de los proyectos en la retícula */
     font-family: var(--grotesca);
-    font-size: 19px;
+    font-size: 13px;
     line-height: 1.4;
-    font-weight: 300;
+    font-weight: 400;
     color: #000;
   }
-  .pie-sitio .bloque + .bloque { margin-top: 24px; }
+  .pie-sitio .bloque + .bloque { margin-top: 18px; }
   .pie-sitio h2 {
     margin: 0;
     font: inherit;
@@ -1218,11 +1219,11 @@ body.p-bejuco .render { outline-color: rgba(7, 37, 0, .35); }
     color: inherit;
     text-decoration: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+    text-underline-offset: 2px;
   }
   .pie-sitio .iconos {
     list-style: none;
-    margin: 40px 0 0;
+    margin: 28px 0 0;
     padding: 0;
     display: flex;
     justify-content: space-between;
@@ -1231,12 +1232,12 @@ body.p-bejuco .render { outline-color: rgba(7, 37, 0, .35); }
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     background: #000;
   }
-  .pie-sitio .iconos svg { width: 26px; height: 26px; }
+  .pie-sitio .iconos svg { width: 20px; height: 20px; }
   /* en bejuco, el verde oscuro del colectivo en lugar del negro */
   body.p-bejuco .pie-sitio .iconos a { background: #072500; }
 }

@@ -2583,7 +2583,8 @@ for slug, page in pages.items():
             style_block=style_block,
             noscript_block=noscript_block,
             cursor_temprano=cursor_temprano(out, pre),
-            footer=pie_sitio(idioma, pre),
+            # en el inicio no: allí solo van el nombre y la frase
+            footer='' if out == 'index' else pie_sitio(idioma, pre),
             scripts=scripts_pagina(out, pre),
             title=(TITULO_EN.get(out) if idioma == 'en' else None)
                   or TITULOS.get(out, page['title']),
