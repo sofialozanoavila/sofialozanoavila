@@ -2428,6 +2428,47 @@ def selector_idioma(idioma, destino):
             % (ruta_idioma(idioma, destino), 'en' if idioma == 'es' else 'es', otro))
 
 
+def pie_sitio(idioma, pre):
+    """El pie de página del celular: bloques con un título en negrilla y
+    debajo los datos, y al final una fila de íconos redondos (a partir del
+    ejemplo de 2mares.org que mandó Sofía). En el computador no se muestra."""
+    correo = CORREO
+    insta = 'https://www.instagram.com/sofialozanoaa/'
+    insta_null = 'https://www.instagram.com/null_colectivo/'
+    whatsapp = 'https://wa.me/%s' % WHATSAPP
+    # íconos en blanco sobre el círculo negro; el trazo va en el atributo y
+    # no en «currentColor», así ninguna regla de color de página lo pisa
+    ico_insta = ('<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true">'
+                 '<rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.7"/>'
+                 '<circle cx="16.7" cy="7.3" r="1" fill="#fff" stroke="none"/></svg>')
+    ico_correo = ('<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true">'
+                  '<rect x="3.5" y="6" width="17" height="12" rx="2"/>'
+                  '<path d="M4.5 8 L12 13 L19.5 8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    ico_whatsapp = ('<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true">'
+                    '<path d="M5 19.5 L6.1 15.9 A7.6 7.6 0 1 1 9 18.6 Z" stroke-linejoin="round"/>'
+                    '<path d="M9.6 9.4 C9.6 12 12 14.4 14.6 14.4 L15.2 13.3 L13.7 12.6 L13 13.3 '
+                    'C12 12.8 11.2 12 10.7 11 L11.4 10.3 L10.7 8.8 Z" fill="#fff" stroke="none"/></svg>')
+    return ('<footer class="pie-sitio">\n'
+            '<div class="bloque"><h2>sofía lozano ávila</h2>'
+            '<p><a href="mailto:%s">%s</a></p>'
+            '<p><a href="%s" target="_blank" rel="noopener">@sofialozanoaa</a></p></div>\n'
+            '<div class="bloque"><h2>colectivo null</h2>'
+            '<p><a href="colectivo-null.html">%s</a></p>'
+            '<p><a href="%s" target="_blank" rel="noopener">@null_colectivo</a></p></div>\n'
+            '<ul class="iconos">'
+            '<li><a href="%s" target="_blank" rel="noopener" aria-label="Instagram">%s</a></li>'
+            '<li><a href="mailto:%s" aria-label="%s">%s</a></li>'
+            '<li><a href="%s" target="_blank" rel="noopener" aria-label="WhatsApp">%s</a></li>'
+            '</ul>\n'
+            '</footer>'
+            % (correo, correo, insta,
+               'proyectos del colectivo' if idioma == 'es' else 'the collective’s work',
+               insta_null,
+               insta, ico_insta,
+               correo, 'Correo' if idioma == 'es' else 'Email', ico_correo,
+               whatsapp, ico_whatsapp))
+
+
 def cursor_temprano(out, pre):
     """El cursor de la página, en la cabecera misma, antes de la hoja de
     estilos.
@@ -2477,6 +2518,7 @@ TEMPLATE = """<!doctype html>
 <main id="contenido">
 {body}
 </main>
+{footer}
 {scripts}
 </body>
 </html>
@@ -2541,6 +2583,7 @@ for slug, page in pages.items():
             style_block=style_block,
             noscript_block=noscript_block,
             cursor_temprano=cursor_temprano(out, pre),
+            footer=pie_sitio(idioma, pre),
             scripts=scripts_pagina(out, pre),
             title=(TITULO_EN.get(out) if idioma == 'en' else None)
                   or TITULOS.get(out, page['title']),

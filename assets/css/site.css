@@ -1190,3 +1190,53 @@ html body.p-bejuco a:hover * { color: #072500 !important; }
 body.p-bejuco .submenu { background: #A6A6A6; }
 body.p-bejuco .flecha { stroke: #072500; }
 body.p-bejuco .render { outline-color: rgba(7, 37, 0, .35); }
+
+/* --- el pie de página del celular ------------------------------------
+   Sobre el modelo de 2mares.org: bloques con el título en negrilla y los
+   datos debajo, enlaces subrayados, y al final una fila de íconos en
+   círculos negros repartidos a todo el ancho. Solo en el celular. */
+.pie-sitio { display: none; }
+@media (max-width: 859px) {
+  .pie-sitio {
+    display: block;
+    margin-top: 120px;
+    padding: 0 var(--margen) 48px;
+    font-family: var(--grotesca);
+    font-size: 19px;
+    line-height: 1.4;
+    font-weight: 300;
+    color: #000;
+  }
+  .pie-sitio .bloque + .bloque { margin-top: 24px; }
+  .pie-sitio h2 {
+    margin: 0;
+    font: inherit;
+    font-weight: 600;
+  }
+  .pie-sitio p { margin: 0; }
+  .pie-sitio .bloque a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .pie-sitio .iconos {
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+  }
+  .pie-sitio .iconos a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #000;
+  }
+  .pie-sitio .iconos svg { width: 26px; height: 26px; }
+  /* en bejuco, el verde oscuro del colectivo en lugar del negro */
+  body.p-bejuco .pie-sitio .iconos a { background: #072500; }
+}
