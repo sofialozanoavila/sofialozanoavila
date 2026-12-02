@@ -2434,7 +2434,6 @@ def pie_sitio(idioma, pre):
     ejemplo de 2mares.org que mandó Sofía). En el computador no se muestra."""
     correo = CORREO
     insta = 'https://www.instagram.com/sofialozanoaa/'
-    insta_null = 'https://www.instagram.com/null_colectivo/'
     whatsapp = 'https://wa.me/%s' % WHATSAPP
     # íconos en blanco sobre el círculo negro; el trazo va en el atributo y
     # no en «currentColor», así ninguna regla de color de página lo pisa
@@ -2452,9 +2451,6 @@ def pie_sitio(idioma, pre):
             '<div class="bloque"><h2>sofía lozano ávila</h2>'
             '<p><a href="mailto:%s">%s</a></p>'
             '<p><a href="%s" target="_blank" rel="noopener">@sofialozanoaa</a></p></div>\n'
-            '<div class="bloque"><h2>colectivo null</h2>'
-            '<p><a href="colectivo-null.html">%s</a></p>'
-            '<p><a href="%s" target="_blank" rel="noopener">@null_colectivo</a></p></div>\n'
             '<ul class="iconos">'
             '<li><a href="%s" target="_blank" rel="noopener" aria-label="Instagram">%s</a></li>'
             '<li><a href="mailto:%s" aria-label="%s">%s</a></li>'
@@ -2462,8 +2458,6 @@ def pie_sitio(idioma, pre):
             '</ul>\n'
             '</footer>'
             % (correo, correo, insta,
-               'proyectos del colectivo' if idioma == 'es' else 'the collective’s work',
-               insta_null,
                insta, ico_insta,
                correo, 'Correo' if idioma == 'es' else 'Email', ico_correo,
                whatsapp, ico_whatsapp))
