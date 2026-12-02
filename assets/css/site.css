@@ -1192,9 +1192,8 @@ body.p-bejuco .flecha { stroke: #072500; }
 body.p-bejuco .render { outline-color: rgba(7, 37, 0, .35); }
 
 /* --- el pie de página del celular ------------------------------------
-   Sobre el modelo de 2mares.org: bloques con el título en negrilla y los
-   datos debajo, enlaces subrayados, y al final una fila de íconos en
-   círculos negros repartidos a todo el ancho. Solo en el celular. */
+   Sobre el modelo de 2mares.org: el nombre en negrilla y los datos
+   debajo, con los enlaces subrayados. Solo en el celular. */
 .pie-sitio { display: none; }
 @media (max-width: 859px) {
   .pie-sitio {
@@ -1221,23 +1220,4 @@ body.p-bejuco .render { outline-color: rgba(7, 37, 0, .35); }
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;
   }
-  .pie-sitio .iconos {
-    list-style: none;
-    margin: 28px 0 0;
-    padding: 0;
-    display: flex;
-    justify-content: space-between;
-  }
-  .pie-sitio .iconos a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: #000;
-  }
-  .pie-sitio .iconos svg { width: 20px; height: 20px; }
-  /* en bejuco, el verde oscuro del colectivo en lugar del negro */
-  body.p-bejuco .pie-sitio .iconos a { background: #072500; }
 }
