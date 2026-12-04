@@ -1982,14 +1982,14 @@ def titulo_en_minuscula(html):
 
 # La presentación de la página de contacto, tal como la escribió Sofía.
 SOBRE_MI = [
-    'Hola. Soy Sofía y soy artista plástica. Mi práctica ha sido una búsqueda constante de lo incompleto. Y es, probablemente, la razón por la cual soy artista y no otra cosa. Mi obra sugiere caminos para explorar esa condición. El dibujo y la cerámica son centrales en mi práctica. A través de ellos, me pregunto sobre su materialidad, y sus posibilidades técnicas.',
-    'La obra surge de un encuentro con un objeto, un texto, un recuerdo, un concepto o una imagen. De ahí se desprenden otras preguntas acerca de su ubicación, de su contexto, de su posible continuación, de aquello que no dice y de aquello que revela. En varias ocasiones mi trabajo ha tomado forma de instalación, es decir, de la inmersión en un espacio más allá del objeto.',
+    'Soy Sofía y soy artista plástica. Mi práctica artística es un acercamiento hacia formas en las que se puede manifestar lo incompleto. Los proyectos que hago sugieren caminos para explorar esa condición.',
+    'La obra surge de un encuentro con un objeto, el fragmento de un texto, un concepto o una imagen. De ahí se desprenden otras preguntas acerca de su ubicación, de su contexto, de su posible continuación, de aquello que no dice. El dibujo y la cerámica son centrales en mi práctica. Me interesa su materialidad, y sus posibilidades técnicas. En ocasiones, el trabajo también puede tomar forma de instalación.',
     'Abajo podrás encontrar los canales a través de los cuales puedes contactarme si algo de lo que aquí se muestra te interesa.',
 ]
 
 SOBRE_MI_EN = [
-    'Hello. I am Sofía and I am a visual artist. My practice has been a constant search for the incomplete. It is probably the reason I am an artist and not something else. My work suggests paths for exploring that condition. Drawing and ceramics are central to my practice. Through them, I ask about their materiality and their technical possibilities.',
-    'The work arises from an encounter with an object, a text, a memory, a concept or an image. From there other questions unfold: about where it is, about its context, about how it might continue, about what it does not say and what it reveals. Several times my work has taken the form of an installation — of immersion in a space beyond the object.',
+    'I am Sofía and I am a visual artist. My artistic practice is an approach to the forms in which the incomplete can show itself. The projects I make suggest paths for exploring that condition.',
+    'The work arises from an encounter with an object, the fragment of a text, a concept or an image. From there other questions unfold: about where it is, about its context, about how it might continue, about what it does not say. Drawing and ceramics are central to my practice. I am interested in their materiality and their technical possibilities. At times, the work can also take the form of an installation.',
     'Below you will find the channels through which you can reach me, if something shown here interests you.',
 ]
 
