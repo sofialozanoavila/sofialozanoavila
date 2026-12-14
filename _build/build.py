@@ -1415,6 +1415,8 @@ CV = [
         ('2023', 'Procedimiento F\xe9rtil / Espacio El Dorado, Bogot\xe1 (COL)', ''),
     ]),
     ('EXPOSICIONES COLECTIVAS / PROYECTOS', 'GROUP EXHIBITIONS / PROJECTS', [
+        ('2026', 'Feria del Mill\xf3n 2026, edici\xf3n 14 / Bogot\xe1 (COL)', 'Feria del Mill\xf3n 2026, 14th edition / Bogot\xe1 (COL)'),
+        ('2026', 'Invitaci\xf3n Cultural FUGA 3-16: La ruralidad como expresi\xf3n viva de la \u201cBogotaneidad\u201d / Bogot\xe1 (COL)', 'FUGA 3-16 Cultural Invitation: La ruralidad como expresi\xf3n viva de la \u201cBogotaneidad\u201d / Bogot\xe1 (COL)'),
         ('2026', 'Desde sus adentros / Emblematic Art Gallery, Bogot\xe1 (COL)', ''),
         ('2026', 'Atrapar, calar, tejer mitos / Expoartesano, Medell\xedn (COL)', ''),
         ('2026', 'Pausa / Perezoso caf\xe9, Bogot\xe1 (COL)', ''),
