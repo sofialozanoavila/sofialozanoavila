@@ -1416,7 +1416,6 @@ CV = [
     ]),
     ('EXPOSICIONES COLECTIVAS / PROYECTOS', 'GROUP EXHIBITIONS / PROJECTS', [
         ('2026', 'Feria del Mill\xf3n, edici\xf3n 14 / Bogot\xe1 (COL)', 'Feria del Mill\xf3n, 14th edition / Bogot\xe1 (COL)'),
-        ('2026', 'Invitaci\xf3n Cultural FUGA 3-16: La ruralidad como expresi\xf3n viva de la \u201cBogotaneidad\u201d / Bogot\xe1 (COL)', 'FUGA 3-16 Cultural Invitation: La ruralidad como expresi\xf3n viva de la \u201cBogotaneidad\u201d / Bogot\xe1 (COL)'),
         ('2026', 'Desde sus adentros / Emblematic Art Gallery, Bogot\xe1 (COL)', ''),
         ('2026', 'Atrapar, calar, tejer mitos / Expoartesano, Medell\xedn (COL)', ''),
         ('2026', 'Pausa / Perezoso caf\xe9, Bogot\xe1 (COL)', ''),
@@ -1445,6 +1444,7 @@ CV = [
         ('2017', 'EXXE-HOMO en Nest Art Center, Bogot\xe1 (COL)', 'EXXE-HOMO at Nest Art Center, Bogot\xe1 (COL)'),
     ]),
     ('BECAS Y EST\xcdMULOS', 'GRANTS AND AWARDS', [
+        ('2026', 'Invitaci\xf3n Cultural FUGA 3-16: La ruralidad como expresi\xf3n viva de la \u201cBogotaneidad\u201d / Bogot\xe1 (COL)', 'FUGA 3-16 Cultural Invitation: La ruralidad como expresi\xf3n viva de la \u201cBogotaneidad\u201d / Bogot\xe1 (COL)'),
         ('2024', 'Beca de circulaci\xf3n nacional para artistas visuales / IDARTES', 'National circulation grant for visual artists / IDARTES'),
         ('2023', 'J\xf3venes Talentos 2023 / ICETEX', ''),
         ('2023', 'Beca en Circulaci\xf3n nacional para artistas y dem\xe1s agentes de las artes visuales / Ministerio de Cultura de Colombia', 'National circulation grant for artists and other agents of the visual arts / Ministry of Culture of Colombia'),
