@@ -1365,7 +1365,6 @@ CATALOGO = [
     # Fotos de diciembre de 2026, con el fondo igualado a un mismo gris claro.
     ('anillos', 'Anillos', 'Cerámica', 'Dimensiones variables', '', True, ''),
     ('ceramica-lapiz-1', 'Cerámica lápiz 1', 'Cerámica', 'Dimensiones variables', '', True, ''),
-    ('ceramica-lapiz-2', 'Cerámica lápiz 2', 'Cerámica', 'Dimensiones variables', '', True, ''),
     ('ceramica-lapiz-3', 'Cerámica lápiz 3', 'Cerámica', 'Dimensiones variables', '', True, ''),
     ('ceramica-lapiz-4', 'Cerámica lápiz 4', 'Cerámica', 'Dimensiones variables', '', True, ''),
     ('jabonera-hormigas', 'Jabonera hormigas', 'Cerámica', 'Dimensiones variables', '', True, ''),
@@ -1380,6 +1379,7 @@ CATALOGO = [
 # ampliarla, se puede pasar a las demás.
 GALERIAS = {
     'jabonera-hormigas': ['jabonera-hormigas-2', 'jabonera-hormigas-3'],
+    'ceramica-lapiz-1': ['ceramica-lapiz-2'],
 }
 
 
@@ -1411,7 +1411,7 @@ GRUPOS = [
     ('dibujo', 'dibujo', 'drawing',
      ['nada-basura', 'filtraciones', 'collar-1', 'collar-2']),
     ('ceramica', 'cer\u00e1mica', 'ceramics',
-     ['anillos', 'ceramica-lapiz-1', 'ceramica-lapiz-2', 'ceramica-lapiz-3',
+     ['anillos', 'ceramica-lapiz-1', 'ceramica-lapiz-3',
       'ceramica-lapiz-4', 'jabonera-hormigas', 'paleta',
       'monos-1', 'monos-2', 'monos-serie', 'palas',
       'apariciones-instalacion', 'apariciones-piezas', 'banda-elastica',
