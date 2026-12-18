@@ -1362,6 +1362,16 @@ CATALOGO = [
     ('concha', 'Concha', 'Cerámica', '16,5 x 10,5 cm', 2026, True, ''),
     ('caja-2', 'Caja 2', 'Cerámica', '16,5 x 11 cm', 2026, True, ''),
     ('flor-borrachero', 'Flor borrachero', 'Cerámica', '12 x 12 x 12 cm', 2026, True, ''),
+    # Fotos de diciembre de 2026, con el fondo igualado a un mismo gris claro.
+    ('anillos', 'Anillos', 'Cerámica', 'Dimensiones variables', '', True, ''),
+    ('ceramica-lapiz-1', 'Cerámica lápiz 1', 'Cerámica', 'Dimensiones variables', '', True, ''),
+    ('ceramica-lapiz-2', 'Cerámica lápiz 2', 'Cerámica', 'Dimensiones variables', '', True, ''),
+    ('ceramica-lapiz-3', 'Cerámica lápiz 3', 'Cerámica', 'Dimensiones variables', '', True, ''),
+    ('ceramica-lapiz-4', 'Cerámica lápiz 4', 'Cerámica', 'Dimensiones variables', '', True, ''),
+    ('jabonera-hormigas', 'Jabonera hormigas', 'Cerámica', 'Dimensiones variables', '', True, ''),
+    ('jabonera-hormigas-2', 'Jabonera hormigas 2', 'Cerámica', 'Dimensiones variables', '', True, ''),
+    ('jabonera-hormigas-3', 'Jabonera hormigas 3', 'Cerámica', 'Dimensiones variables', '', True, ''),
+    ('paleta', 'Paleta', 'Cerámica', 'Dimensiones variables', '', True, ''),
     ('vertebra', 'Vértebra', 'Cerámica', '20 x 5 x 5 cm', 2024, None, ''),
     ('caja', 'Caja', 'Cerámica', '15 x 8,5 x 4,5 cm', 2026, None, ''),
     ('cuchara', 'Cuchara', 'Cerámica', '16 x 4 x 2 cm', 2025, None, ''),
@@ -1382,6 +1392,7 @@ CATALOGO_EN = {
     'Tejido ca\u00f1a flecha, fibras naturales': 'Ca\u00f1a flecha weaving, natural fibres',
     'Dibujo. L\u00e1piz sobre papel': 'Drawing. Pencil on paper',
     'Medidas variables': 'Dimensions variable',
+    'Dimensiones variables': 'Dimensions variable',
     'Serie de tres dibujos. Impresi\u00f3n digital y tinta blanca sobre papel':
         'Series of three drawings. Digital print and white ink on paper',
     'Nada de lo que se mide es basura': 'Nada de lo que se mide es basura',
@@ -1398,6 +1409,9 @@ GRUPOS = [
      ['monos-1', 'monos-2', 'monos-serie', 'palas',
       'apariciones-instalacion', 'apariciones-piezas', 'banda-elastica',
       'concha', 'caja-2', 'flor-borrachero',
+      'anillos', 'ceramica-lapiz-1', 'ceramica-lapiz-2', 'ceramica-lapiz-3',
+      'ceramica-lapiz-4', 'jabonera-hormigas', 'jabonera-hormigas-2',
+      'jabonera-hormigas-3', 'paleta',
       'vertebra', 'caja', 'cuchara']),
 ]
 
@@ -1887,6 +1901,7 @@ def ficha_pieza(obra, en, consultar, asunto, idx=99):
         carga = 'decoding="async" fetchpriority="high"' if idx < 3 else 'loading="lazy" decoding="async"'
         if en:
             tecnica = CATALOGO_EN.get(tecnica, tecnica)
+            medidas_txt = CATALOGO_EN.get(medidas_txt, medidas_txt)
             nota = CATALOGO_EN.get(nota, nota)
             nombre = CATALOGO_EN.get(nombre, nombre)
         datos = ' · '.join(x for x in (tecnica, medidas_txt, str(ano)) if x)
