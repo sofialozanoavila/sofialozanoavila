@@ -1369,13 +1369,18 @@ CATALOGO = [
     ('ceramica-lapiz-3', 'Cerámica lápiz 3', 'Cerámica', 'Dimensiones variables', '', True, ''),
     ('ceramica-lapiz-4', 'Cerámica lápiz 4', 'Cerámica', 'Dimensiones variables', '', True, ''),
     ('jabonera-hormigas', 'Jabonera hormigas', 'Cerámica', 'Dimensiones variables', '', True, ''),
-    ('jabonera-hormigas-2', 'Jabonera hormigas 2', 'Cerámica', 'Dimensiones variables', '', True, ''),
-    ('jabonera-hormigas-3', 'Jabonera hormigas 3', 'Cerámica', 'Dimensiones variables', '', True, ''),
     ('paleta', 'Paleta', 'Cerámica', 'Dimensiones variables', '', True, ''),
     ('vertebra', 'Vértebra', 'Cerámica', '20 x 5 x 5 cm', 2024, None, ''),
     ('caja', 'Caja', 'Cerámica', '15 x 8,5 x 4,5 cm', 2026, None, ''),
     ('cuchara', 'Cuchara', 'Cerámica', '16 x 4 x 2 cm', 2025, None, ''),
 ]
+
+
+# Piezas con más de una fotografía: en la tienda se ve la primera y, al
+# ampliarla, se puede pasar a las demás.
+GALERIAS = {
+    'jabonera-hormigas': ['jabonera-hormigas-2', 'jabonera-hormigas-3'],
+}
 
 
 # Técnicas y notas del catálogo en inglés. Los nombres de las piezas no se
@@ -1407,8 +1412,7 @@ GRUPOS = [
      ['nada-basura', 'filtraciones', 'collar-1', 'collar-2']),
     ('ceramica', 'cer\u00e1mica', 'ceramics',
      ['anillos', 'ceramica-lapiz-1', 'ceramica-lapiz-2', 'ceramica-lapiz-3',
-      'ceramica-lapiz-4', 'jabonera-hormigas', 'jabonera-hormigas-2',
-      'jabonera-hormigas-3', 'paleta',
+      'ceramica-lapiz-4', 'jabonera-hormigas', 'paleta',
       'monos-1', 'monos-2', 'monos-serie', 'palas',
       'apariciones-instalacion', 'apariciones-piezas', 'banda-elastica',
       'concha', 'caja-2', 'flor-borrachero',
@@ -1905,6 +1909,10 @@ def ficha_pieza(obra, en, consultar, asunto, idx=99):
             nota = CATALOGO_EN.get(nota, nota)
             nombre = CATALOGO_EN.get(nombre, nombre)
         datos = ' · '.join(x for x in (tecnica, medidas_txt, str(ano)) if x)
+        # las demás fotos de la pieza, una por atributo: así cada ruta empieza
+        # por «"assets/», como las demás, y recibe su huella y el «../» de /en/
+        galeria = ''.join(' data-galeria-%d="assets/img/pieza-%s.jpg"' % (n + 1, otra)
+                          for n, otra in enumerate(GALERIAS.get(clave, [])))
         from urllib.parse import quote
         mensaje = '%s \u201c%s\u201d.' % (asunto, nombre)
         chat = 'https://wa.me/%s?text=%s' % (WHATSAPP, quote(mensaje))
@@ -1918,14 +1926,14 @@ def ficha_pieza(obra, en, consultar, asunto, idx=99):
         return (
             '<li%s>'
             '<div class="marco"><img src="assets/img/%s" alt="%s" width="%d"'
-            ' height="%d" %s data-ampliar></div>'
+            ' height="%d" %s data-ampliar%s></div>'
             '<h3>%s</h3>'
             '<p class="datos">%s</p>'
             '%s'
             '%s'
             '</li>'
             % (' class="agotada"' if precio is None else '',
-               archivo, nombre, pw, ph, carga, nombre, datos,
+               archivo, nombre, pw, ph, carga, galeria, nombre, datos,
                ('<p class="nota">%s</p>' % nota) if nota else '',
                cierre))
 

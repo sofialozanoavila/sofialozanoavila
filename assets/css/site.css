@@ -126,12 +126,66 @@ html:not(.con-hormiga) button { cursor: inherit; }
   background: rgba(255, 255, 255, .97);
 }
 .ampliada[hidden] { display: none; }
-.ampliada img {
+.ampliada { flex-direction: column; }
+.ampliada .lamina {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ampliada .lamina img {
   max-width: 100%;
   max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
+}
+/* las flechas y el carrete, solo en las piezas con varias fotos */
+.ampliada .paso,
+.ampliada .carrete { display: none; }
+.ampliada.con-galeria .paso {
+  display: block;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: none;
+  padding: 12px;
+  font: 300 30px/1 var(--grotesca);
+  color: rgb(var(--color_18));
+}
+.ampliada .antes { left: 12px; }
+.ampliada .despues { right: 12px; }
+.ampliada.con-galeria .carrete {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 18px;
+  flex: 0 0 auto;
+}
+.ampliada .carrete button {
+  border: 0;
+  padding: 0;
+  background: none;
+  width: 64px;
+  height: 64px;
+  opacity: .45;
+  transition: opacity .2s ease;
+}
+.ampliada .carrete button.activa { opacity: 1; }
+.ampliada .carrete img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+@media (max-width: 859px) {
+  .ampliada { padding: 56px 16px 24px; }
+  .ampliada .carrete button { width: 52px; height: 52px; }
+  .ampliada .antes { left: 0; }
+  .ampliada .despues { right: 0; }
 }
 .ampliada .cerrar {
   position: absolute;
