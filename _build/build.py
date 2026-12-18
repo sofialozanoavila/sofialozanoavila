@@ -1406,12 +1406,12 @@ GRUPOS = [
     ('dibujo', 'dibujo', 'drawing',
      ['nada-basura', 'filtraciones', 'collar-1', 'collar-2']),
     ('ceramica', 'cer\u00e1mica', 'ceramics',
-     ['monos-1', 'monos-2', 'monos-serie', 'palas',
-      'apariciones-instalacion', 'apariciones-piezas', 'banda-elastica',
-      'concha', 'caja-2', 'flor-borrachero',
-      'anillos', 'ceramica-lapiz-1', 'ceramica-lapiz-2', 'ceramica-lapiz-3',
+     ['anillos', 'ceramica-lapiz-1', 'ceramica-lapiz-2', 'ceramica-lapiz-3',
       'ceramica-lapiz-4', 'jabonera-hormigas', 'jabonera-hormigas-2',
       'jabonera-hormigas-3', 'paleta',
+      'monos-1', 'monos-2', 'monos-serie', 'palas',
+      'apariciones-instalacion', 'apariciones-piezas', 'banda-elastica',
+      'concha', 'caja-2', 'flor-borrachero',
       'vertebra', 'caja', 'cuchara']),
 ]
 
@@ -1836,7 +1836,7 @@ def render_render(destino, idioma='es'):
 
 # La obra que hace de portada de cada técnica. Si no se nombra aquí, se usa
 # la primera del grupo.
-PORTADA_GRUPO = {'dibujo': 'collar-1'}
+PORTADA_GRUPO = {'dibujo': 'collar-1', 'ceramica': 'monos-1'}
 
 
 def render_tienda(idioma='es'):
