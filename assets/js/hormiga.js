@@ -42,7 +42,7 @@
 
   function mover(nx, ny) {
     x = nx; y = ny;
-    nodo.style.transform = 'translate3d(' + (x - 12) + 'px,' + (y - 8) + 'px,0)';
+    nodo.style.transform = 'translate3d(' + (x - 6) + 'px,' + (y - 4) + 'px,0)';
     if (!encendida && lista && x >= 0 && y >= 0) {
       encendida = true;
       document.documentElement.classList.add('con-hormiga');

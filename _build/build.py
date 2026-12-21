@@ -2475,7 +2475,7 @@ def cursor_temprano(out, pre):
     if out == 'talleres':
         return ('<style>html{cursor:url(\'%sassets/img/cursor-lapiz.png\') 4 24,auto}</style>'
                 % pre)
-    return ('<style>html{cursor:url(\'%sassets/img/cursor-hormiga.png\') 12 8,auto}</style>'
+    return ('<style>html{cursor:url(\'%sassets/img/cursor-hormiga-16.png\') 6 4,auto}</style>'
             % pre)
 
 
