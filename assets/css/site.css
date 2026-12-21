@@ -270,10 +270,11 @@ body.p-index .nombre > p { visibility: hidden; }
   position: absolute;
   top: 0;
   left: 0;
-  width: 20px;
-  height: 20px;
-  margin: -10px 0 0 -10px;
-  background: url('../img/sprite-hormiga-recta.png') 0 0 / 160px 20px no-repeat;
+  /* un poco más pequeñas que antes (20 px) */
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  background: url('../img/sprite-hormiga-recta.png') 0 0 / 112px 14px no-repeat;
   will-change: transform;
   animation: hormiguero-paso .36s steps(8) infinite;
 }
@@ -282,7 +283,7 @@ body.p-index .nombre > p { visibility: hidden; }
 }
 @keyframes hormiguero-paso {
   from { background-position-x: 0; }
-  to   { background-position-x: -160px; }
+  to   { background-position-x: -112px; }
 }
 /* el contenido del inicio va por delante de ellas */
 body.p-index main { position: relative; z-index: 1; }
