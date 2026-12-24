@@ -2007,15 +2007,15 @@ def titulo_en_minuscula(html):
 
 # La presentación de la página de contacto, tal como la escribió Sofía.
 SOBRE_MI = [
-    'Soy Sofía y soy artista plástica. Mi práctica artística es un acercamiento hacia formas en las que se puede manifestar lo incompleto. Los proyectos que hago sugieren caminos para explorar esa condición.',
-    'La obra surge de un encuentro con un objeto, el fragmento de un texto, un concepto o una imagen. De ahí se desprenden otras preguntas acerca de su ubicación, de su contexto, de su posible continuación, de aquello que no dice. El dibujo y la cerámica son centrales en mi práctica. Me interesa su materialidad, y sus posibilidades técnicas. En ocasiones, el trabajo también puede tomar forma de instalación.',
-    'Abajo podrás encontrar los canales a través de los cuales puedes contactarme si algo de lo que aquí se muestra te interesa.',
+    'Sofía Lozano (1997) es maestra en Artes Plásticas de la Universidad El Bosque (Bogotá, 2019) y en 2016 realizó una movilidad internacional en la Facultad de Artes y Diseño (FAD) de la Universidad Nacional Autónoma de México.',
+    'Su obra se ha desarrollado desde el dibujo, la instalación y la cerámica, indaga en las relaciones entre los objetos y los archivos, y reflexiona sobre lo que se muestra y lo que no, muchas veces a partir de fragmentos que señalan una ausencia. En otros proyectos, mediante herramientas tomadas de la arqueología, la botánica u otras disciplinas, explora los diferentes sentidos y significados que un objeto adquiere según el contexto en el que circula y es observado.',
+    'Ha expuesto individualmente en Espacio El Dorado, Flotante y la Universidad de los Andes; ha participado en ferias de arte como ARTBO, en la sección Artecámara, y en exposiciones colectivas en Emblematic Art Gallery, Jenny Vilá, La Balsa, Plural Nodo Cultural y diversos proyectos independientes. Ha recibido becas de IDARTES, ICETEX y el Ministerio de Cultura de Colombia, y ha realizado residencias artísticas en Quito (Ecuador) y en Bogotá, en la Universidad de los Andes e IDARTES.',
 ]
 
 SOBRE_MI_EN = [
-    'I am Sofía and I am a visual artist. My artistic practice is an approach to the forms in which the incomplete can show itself. The projects I make suggest paths for exploring that condition.',
-    'The work arises from an encounter with an object, the fragment of a text, a concept or an image. From there other questions unfold: about where it is, about its context, about how it might continue, about what it does not say. Drawing and ceramics are central to my practice. I am interested in their materiality and their technical possibilities. At times, the work can also take the form of an installation.',
-    'Below you will find the channels through which you can reach me, if something shown here interests you.',
+    'Sofía Lozano (1997) holds a degree in Fine Arts from Universidad El Bosque (Bogotá, 2019), and in 2016 she did an international exchange at the Faculty of Art and Design (FAD) of the Universidad Nacional Autónoma de México.',
+    'Her work has developed through drawing, installation and ceramics. It looks into the relationships between objects and archives, and reflects on what is shown and what is not, often starting from fragments that point to an absence. In other projects, using tools borrowed from archaeology, botany and other disciplines, she explores the different senses and meanings an object takes on depending on the context in which it circulates and is seen.',
+    'She has had solo exhibitions at Espacio El Dorado, Flotante and Universidad de los Andes; she has taken part in art fairs such as ARTBO, in the Artecámara section, and in group exhibitions at Emblematic Art Gallery, Jenny Vilá, La Balsa, Plural Nodo Cultural and various independent projects. She has received grants from IDARTES, ICETEX and the Colombian Ministry of Culture, and has held artist residencies in Quito (Ecuador) and in Bogotá, at Universidad de los Andes and IDARTES.',
 ]
 
 
